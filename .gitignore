@@ -1,0 +1,18 @@
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+.ipynb_checkpoints/
+.DS_Store
+
+# Data is never checked in — this is a code-only portfolio repo
+data/
+*.csv
+*.pkl
+*.h5
