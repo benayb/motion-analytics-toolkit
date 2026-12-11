@@ -13,9 +13,14 @@ drone:
               tracked space (rectangular grids or annulus sectors),
               with optional rotation; or build a smoothed occupancy
               density heatmap independent of any zone definition
+- visualization: plot 2D trajectories, occupancy heatmaps, and
+              1D speed traces with detected activity segments
+- simulate:   generate synthetic 2D trajectories with bouts of
+              fast movement, tracking artifacts, and dropouts
+- trajectories: compute trajectory straightness and summarize
+              time spent in spatial zones
 
-Every function takes plain numpy arrays / floats — no file formats,
-no domain-specific parameters baked in.
+Every function takes plain numpy arrays / floats as input and returns numpy arrays / floats as output.
 """
 
 __version__ = "0.2.0"
@@ -29,6 +34,9 @@ from .zones import (
     point_in_polygon,
     occupancy_density,
 )
+from .visualization import plot_trajectory_and_density, plot_speed_and_bouts
+from .simulate import SyntheticTrajectory, simulate_2d_trajectory
+from .trajectories import (smooth_trajectory, heading_and_turn_angles, straightness_index, zone_dwell_summary)
 
 __all__ = [
     "speed_from_positions",
@@ -41,4 +49,12 @@ __all__ = [
     "rotate_points",
     "point_in_polygon",
     "occupancy_density",
+    "smooth_trajectory",
+    "heading_and_turn_angles",
+    "plot_trajectory_and_density",
+    "plot_speed_and_bouts",
+    "SyntheticTrajectory",
+    "simulate_2d_trajectory",
+    "straightness_index",
+    "zone_dwell_summary",
 ]
