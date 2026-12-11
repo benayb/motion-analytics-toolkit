@@ -23,6 +23,7 @@ Applies to any tracked-object setting such as a vehicle or drone on a route, a s
 git clone [https://github.com/benayb/motion-analytics-toolkit.git](https://github.com/benayb/motion-analytics-toolkit.git)
 cd motion-analytics-toolkit
 python -m pip install -e ".[dev]"
+```
 
 ## Usage
 
