@@ -71,7 +71,7 @@ motion-analytics-toolkit/
 
 ## Design notes
 
-- **No region or object specifics baked in.** Zone boundaries, thresholds, wedge angles, and unit conversions are all user-supplied arguments, so the same functions work for a sports court, a warehouse floor plan, a circular track, or any other tracked-region setup.
+- **No region or object specifics hard-coded.** Area/zone boundaries, thresholds, wedge angles, and unit conversions are all user-supplied arguments, so the same functions work for a sports court, a warehouse floor plan, a circular track, or any other tracked-region setup.
 - **`point_in_polygon` is a from-scratch ray-casting implementation** rather than a `shapely` dependency; `occupancy_density` does pull in `scipy` for its Gaussian KDE, since a KDE is a well-defined standard tool.
 - **`remove_speed_artifacts` nulls rather than interpolates.** A flagged sample becomes NaN— users can choose their own interpolation strategy downstream (or none).
 - **NaN handling is explicit and documented per-function**, since real tracking data always has some low-confidence/missing frames: `speed_from_positions` propagates NaN (a real gap in this instant), `cumulative_distance` treats NaN steps as zero displacement (better for a running total), `detect_active_segments` treats NaN as below-threshold, `occupancy_density` drops NaN points before estimation.
