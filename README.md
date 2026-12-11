@@ -1,6 +1,6 @@
 # motion-analytics-toolkit
 
-Building blocks for 2D trajectory and spatial motion analysis: convert raw `(x, y, t)` tracking coordinates into artifact-cleaned speed and distance traces, detect threshold-and-duration activity bouts, classify spatial regions and dwell times, estimate smoothed 2D occupancy density, and generate diagnostic trajectory visualizations.
+Building blocks for 2D trajectory and spatial motion analysis: convert raw `(x, y, t)` tracking coordinates into artifact-cleaned speed and distance traces, detect threshold-and-duration activity bouts, classify spatial regions and dwell times, estimate smoothed 2D occupancy density, and generate trajectory visualizations.
 
 Applies to any tracked-object setting such as a vehicle or drone on a route, a sports player on a pitch, a warehouse robot on a floor plan, a tracked subject in an arena.
 
