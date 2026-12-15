@@ -23,7 +23,7 @@ st.caption(
 
 
 # ---------------------------------------------------------------------------
-# Helper: Generate downloadable sample CSV so users can test drag-and-drop
+# Helper: Generate downloadable sample CSV so users can test the pipeline without uploading their own data
 # ---------------------------------------------------------------------------
 @st.cache_data
 def build_sample_csv(seed: int = 0) -> bytes:
@@ -72,7 +72,7 @@ with st.sidebar:
     st.divider()
     st.header("2. Trajectory Processing & Calibration")
     units_per_px = st.number_input(
-        "Spatial scale (units / pixel)",
+        "Spatial scale (cm / pixel)",
         min_value=0.0001,
         value=1.0,
         step=0.1,
@@ -88,7 +88,7 @@ with st.sidebar:
         help="0 = no smoothing. Uses NaN-safe normalized convolution.",
     )
     artifact_thresh = st.number_input(
-        "Speed jump artifact threshold (units/s)",
+        "Speed jump artifact threshold (cm/s)",
         min_value=0.1,
         value=40.0,
         step=5.0,
@@ -97,7 +97,7 @@ with st.sidebar:
 
     st.divider()
     st.header("3. Activity Bout Detection")
-    speed_thresh = st.number_input("Speed threshold (units/s)", min_value=0.1, value=15.0, step=1.0)
+    speed_thresh = st.number_input("Speed threshold (cm/s)", min_value=0.1, value=15.0, step=1.0)
     min_dur_sec = st.number_input("Minimum bout duration (s)", min_value=0.05, value=0.75, step=0.25)
     merge_gap_sec = st.number_input(
         "Bridge short gaps up to (s)",
@@ -285,11 +285,11 @@ mean_speed = float(np.nanmean(clean_speed))
 peak_speed = float(np.nanmax(clean_speed)) if not np.isnan(clean_speed).all() else 0.0
 
 m1, m2, m3, m4, m5 = st.columns(5)
-m1.metric("Total Distance", f"{total_distance:.1f} units")
+m1.metric("Total Distance", f"{total_distance:.1f} cm")
 m2.metric("Mean / Peak Speed", f"{mean_speed:.1f} / {peak_speed:.1f}")
 m3.metric("Straightness Index", f"{straightness:.3f}")
-m4.metric("Activity Bouts", f"{len(bouts)} ({n_artifacts_flagged} spikes nulled)")
-m5.metric("Duration / fs", f"{time[-1] - time[0]:.1f} s @ {fs:.1f} Hz")
+m4.metric("Activity Bouts", f"{len(bouts)})")
+m5.metric("Duration / fs", f"{time[-1] - time[0]:.1f} s")
 
 
 # ---------------------------------------------------------------------------
