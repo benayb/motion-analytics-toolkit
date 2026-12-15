@@ -288,8 +288,8 @@ m1, m2, m3, m4, m5 = st.columns(5)
 m1.metric("Total Distance", f"{total_distance:.1f} cm")
 m2.metric("Mean / Peak Speed", f"{mean_speed:.1f} / {peak_speed:.1f}")
 m3.metric("Straightness Index", f"{straightness:.3f}")
-m4.metric("Activity Bouts", f"{len(bouts)})")
-m5.metric("Duration / fs", f"{time[-1] - time[0]:.1f} s")
+m4.metric("Activity Bouts", f"{len(bouts)}")
+m5.metric("Duration", f"{time[-1] - time[0]:.1f} s")
 
 
 # ---------------------------------------------------------------------------
@@ -349,7 +349,7 @@ with tab_kin:
             )
         bouts_df = pd.DataFrame(bout_rows)
         st.subheader("Detected Activity Bouts")
-        st.dataframe(bouts_df, use_container_width=True)
+        st.dataframe(bouts_df, width='stretch')
         st.download_button(
             label="⬇️ Download Activity Bouts CSV",
             data=bouts_df.to_csv(index=False).encode("utf-8"),
@@ -367,7 +367,7 @@ with tab_zones:
         if dwell_summary:
             dwell_df = pd.DataFrame.from_dict(dwell_summary, orient="index").reset_index()
             dwell_df = dwell_df.rename(columns={"index": "zone"})
-            st.dataframe(dwell_df, use_container_width=True)
+            st.dataframe(dwell_df, width='stretch')
             st.download_button(
                 label="⬇️ Download Zone Dwell Summary CSV",
                 data=dwell_df.to_csv(index=False).encode("utf-8"),
@@ -379,19 +379,30 @@ with tab_zones:
 
     with c_right:
         st.subheader("Cumulative Distance & Turning Dynamics")
-        fig_dyn, (ax_dist, ax_turn) = plt.subplots(2, 1, figsize=(7.5, 4.2), sharex=True, constrained_layout=True)
-        ax_dist.plot(time, cum_dist, color="#1d4ed8", linewidth=1.3)
-        ax_dist.set_ylabel("Cum. Distance")
-        ax_dist.set_title("Cumulative Distance & Frame-to-Frame Turn Angle", fontweight="bold")
-        ax_dist.spines["top"].set_visible(False)
-        ax_dist.spines["right"].set_visible(False)
+        fig_dyn, (ax_dist, ax_turn) = plt.subplots(
+            2, 1, figsize=(7, 5), sharex=True, constrained_layout=True
+        )
+        ax_dist.plot(time, cum_dist, color="#38bdf8", linewidth=1.4)
+        ax_dist.set_ylabel("Cum. Distance", color="#f8fafc")
+        ax_dist.set_title(
+            "Cumulative Distance & Frame-to-Frame Turn Angle",
+            fontweight="bold",
+            color="#f8fafc",
+        )
 
-        ax_turn.plot(time, turn_angle, color="#64748b", linewidth=0.7, alpha=0.85)
-        ax_turn.axhline(0.0, color="#0f172a", linestyle=":", linewidth=0.8)
-        ax_turn.set_ylabel("Turn Angle (deg)")
-        ax_turn.set_xlabel("Time (s)")
-        ax_turn.spines["top"].set_visible(False)
-        ax_turn.spines["right"].set_visible(False)
+        ax_turn.plot(time, turn_angle, color="#94a3b8", linewidth=0.75, alpha=0.85)
+        ax_turn.axhline(0.0, color="#64748b", linestyle=":", linewidth=0.9)
+        ax_turn.set_ylabel("Turn Angle (deg)", color="#f8fafc")
+        ax_turn.set_xlabel("Time (s)", color="#f8fafc")
+
+        fig_dyn.patch.set_facecolor("none")
+        for ax in (ax_dist, ax_turn):
+            ax.set_facecolor("none")
+            ax.tick_params(colors="#94a3b8")
+            ax.spines["top"].set_visible(False)
+            ax.spines["right"].set_visible(False)
+            ax.spines["bottom"].set_color("#475569")
+            ax.spines["left"].set_color("#475569")
 
         st.pyplot(fig_dyn)
         plt.close(fig_dyn)
@@ -417,7 +428,7 @@ with tab_export:
             "in_active_bout": in_bout_flag,
         }
     )
-    st.dataframe(processed_df.head(20), use_container_width=True)
+    st.dataframe(processed_df.head(20), width='stretch')
     st.download_button(
         label="⬇️ Download Full Processed Trajectory CSV",
         data=processed_df.to_csv(index=False).encode("utf-8"),
