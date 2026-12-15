@@ -27,6 +27,19 @@ python -m pip install -e ".[dev]"
 
 ## Usage
 
+### 1. Live Web App (No Installation Required)
+Explore the dashboard directly in your browser using the built-in synthetic trajectory generator or uploading your own CSV:  
+👉 **[Launch Motion Analytics App](https://motion-analytics.streamlit.app/)** (2D Motion & Spatial Trajectory Explorer)
+
+### 2. Run Locally
+From the root of the repository, launch the Streamlit dashboard:
+
+```bash
+streamlit run src/streamlit/app.py
+```
+
+### 3. Python API
+
 ```python
 import numpy as np
 from motion_analytics_toolkit import (
